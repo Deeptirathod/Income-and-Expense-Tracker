@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="index.css">
+  <title>Income & Expense Tracker</title>
+ 
+</head>
+<body>
+  <div class="main">
+    <div class="heading">
+      <h1>Income & Expense Tracker</h1>
+    </div>
+
+    <div class="Add-Income">
+      <h4>Add Income</h4>
+      <input type="text" id="income-desc" placeholder="Income description" />
+      <input type="number" id="income-amount" placeholder="Income amount" />
+      <button class="btn" onclick="addIncome()">Add Income</button>
+    </div>
+
+    <div class="Add-Expense">
+      <h4>Add Expense</h4>
+      <input type="text" id="expense-desc" placeholder="Expense description" />
+      <input type="number" id="expense-amount" placeholder="Expense amount" />
+      <button class="btn" onclick="addExpense()">Add Expense</button>
+    </div>
+
+    <div>
+      <h3>Transactions</h3>
+      <ul id="transactions"></ul>
+    </div>
+
+    <div class="totals">
+      <h3>Total Income: $<span id="total-income">0</span></h3>
+      <h3>Total Expenses: $<span id="total-expense">0</span></h3>
+      <h3>Balance: $<span id="balance">0</span></h3>
+    </div>
+  </div>
+
+
+   <script>
+    let totalIncome = 0;
+    let totalExpense = 0;
+
+    function updateTotals() {
+      const balance = totalIncome - totalExpense;
+      document.getElementById("total-income").innerText = totalIncome;
+      document.getElementById("total-expense").innerText = totalExpense;
+      document.getElementById("balance").innerHTML = balance;
+    }
+
+    function addIncome() {
+      const desc = document.getElementById("income-desc").value;
+      const amount = parseFloat(document.getElementById("income-amount").value);
+      if (desc && !isNaN(amount) && amount > 0) {
+        totalIncome += amount;
+        const li = document.createElement("li");
+        li.classList.add("credit");
+        li.innerText = `${desc}: +$${amount.toFixed(2)} (Credited)`;
+        document.getElementById("transactions").appendChild(li);
+        updateTotals();
+        document.getElementById("income-desc").value = "";
+        document.getElementById("income-amount").value = "";
+      } else {
+        alert("Please enter valid income description and amount.");
+      }
+    }
+
+    function addExpense() {
+      const desc = document.getElementById("expense-desc").value;
+      const amount = parseFloat(document.getElementById("expense-amount").value);
+      if (desc && !isNaN(amount) && amount > 0) {
+        totalExpense += amount;
+        const li = document.createElement("li");
+        li.classList.add("debit");
+        li.innerText = `${desc}: -$${amount.toFixed(2)} (Debited)`;
+        document.getElementById("transactions").appendChild(li);
+        updateTotals();
+        document.getElementById("expense-desc").value = "";
+        document.getElementById("expense-amount").value = "";
+      } else {
+        alert("Please enter valid expense description and amount.");
+      }
+    }
+  </script> 
+</body>
+</html>
